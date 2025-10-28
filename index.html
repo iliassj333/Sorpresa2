@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuenta Regresiva Halloween 🎃</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at center, #0d0d0d 30%, #000 100%);
+      background-image: url('https://images.unsplash.com/photo-1507914372368-b2b54f0a00e4?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #ff7518;
+      text-shadow: 0 0 10px #ff7518;
+      overflow: hidden;
+    }
+    .fade-in {
+      animation: fadeIn 2s ease-in forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    /* Animación de fantasma */
+    .ghost {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: white;
+      border-radius: 50% 50% 40% 40%;
+      opacity: 0.8;
+      animation: float 6s ease-in-out infinite;
+      top: 40%;
+      left: -150px;
+      box-shadow: 0 0 20px 5px rgba(255,255,255,0.4);
+    }
+    .ghost::before, .ghost::after {
+      content: "";
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+    }
+    .ghost::before {
+      left: 15px;
+      bottom: -20px;
+    }
+    .ghost::after {
+      right: 15px;
+      bottom: -20px;
+    }
+    @keyframes float {
+      0% { transform: translateX(0) translateY(0); opacity: 0.8; }
+      50% { transform: translateX(110vw) translateY(-30px); opacity: 1; }
+      100% { transform: translateX(0) translateY(0); opacity: 0.8; }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen text-center">
+  <h1 class="text-5xl md:text-6xl font-bold mb-6 fade-in">🎃 ¡Halloween se acerca! 🎃</h1>
+  <p class="text-xl mb-8 fade-in">Prepárate, <span class="text-red-600 font-bold">Sara</span>, para una sorpresa de miedo en...</p>
+  
+  <div id="countdown" class="text-4xl md:text-6xl font-mono fade-in"></div>
+  
+  <div id="message" class="hidden text-4xl mt-10 text-red-600 font-bold fade-in">
+    👻 ¡Boo, Sara! Tu sorpresa ha llegado... 💀
+  </div>
+
+  <div class="ghost hidden" id="ghost"></div>
+
+  <audio id="creepySound" src="https://cdn.pixabay.com/download/audio/2021/09/14/audio_7e1f0b56a3.mp3?filename=horror-ambience-110492.mp3" preload="auto"></audio>
+
+  <script>
+    const countdownElement = document.getElementById("countdown");
+    const messageElement = document.getElementById("message");
+    const ghost = document.getElementById("ghost");
+    const creepySound = document.getElementById("creepySound");
+    const targetDate = new Date("Nov 1, 2025 00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        countdownElement.classList.add("hidden");
+        messageElement.classList.remove("hidden");
+        ghost.classList.remove("hidden");
+        creepySound.play();
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.textContent = 
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
